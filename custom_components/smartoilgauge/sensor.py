@@ -129,23 +129,38 @@ class ToFillSensor(_Base):
         return round(max(cap - gal, 0), 1)
 
 
+BATTERY_ICONS = {
+    "excellent": "mdi:battery",
+    "good": "mdi:battery-80",
+    "ok": "mdi:battery-50",
+    "fair": "mdi:battery-50",
+    "poor": "mdi:battery-alert",
+}
+
+
 class BatterySensor(_Base):
     key = "battery"
     _attr_name = "Battery"
     _attr_device_class = SensorDeviceClass.ENUM
-    _attr_options = ["good", "ok", "poor"]
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
     @property
     def native_value(self):
-        val = (self.tank.get("battery") or "").strip().lower()
-        return val if val in self._attr_options else None
+        return str(self.tank.get("battery") or "").strip().lower() or None
+
+    @property
+    def options(self) -> list[str]:
+        # The service doesn't document its values, so accept ones we don't know.
+        opts = list(BATTERY_ICONS)
+        val = self.native_value
+        if val and val not in opts:
+            opts.append(val)
+        return opts
 
     @property
     def icon(self):
-        return {"good": "mdi:battery", "ok": "mdi:battery-50"}.get(
-            self.native_value, "mdi:battery-alert"
-        )
+        val = self.native_value
+        return BATTERY_ICONS.get(val, "mdi:battery" if val else "mdi:battery-unknown")
 
 
 class LastReadSensor(_Base):

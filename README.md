@@ -23,7 +23,7 @@ Fork of [bergb91-coder/ha-smartoilgauge](https://github.com/bergb91-coder/ha-sma
 | Oil level | Gallons remaining; attribute `tank_capacity_gal` |
 | Oil percent | Gallons ÷ fillable capacity (e.g. 251 of a 275 gal tank) |
 | Gallons to fill | Fillable capacity − gallons; handy when ordering oil |
-| Battery | `good` / `ok` / `poor` |
+| Battery | As reported by the gauge, e.g. `excellent` / `good` / `ok` / `poor` |
 | Last reading | When the gauge last reported |
 
 ## Testing outside Home Assistant
